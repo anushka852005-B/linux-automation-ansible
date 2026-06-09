@@ -1,0 +1,30 @@
+---
+- name: User Management Automation
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Create multiple users
+      user:
+        name: "{{ item }}"
+        shell: /bin/bash
+        create_home: yes
+        state: present
+      loop:
+        - devuser1
+        - devuser2
+        - testuser1
+
+    - name: Create devops group
+      group:
+        name: devops
+        state: present
+
+    - name: Add users to devops group
+      user:
+        name: "{{ item }}"
+        groups: devops
+        append: yes
+      loop:
+        - devuser1
+        - devuser2

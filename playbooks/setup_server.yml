@@ -1,0 +1,32 @@
+---
+- name: Server Setup Automation
+  hosts: local
+  become: yes
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install required packages
+      apt:
+        name:
+          - curl
+          - wget
+          - git
+          - htop
+          - net-tools
+          - unzip
+        state: present
+
+    - name: Create app user
+      user:
+        name: appuser
+        shell: /bin/bash
+        create_home: yes
+
+    - name: Create logs directory
+      file:
+        path: /var/log/myapp
+        state: directory
+        mode: '0755'
